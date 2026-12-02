@@ -11,11 +11,14 @@ const aliases = { "fresh basil":"Basil", "baby spinach":"Spinach Baby", "heirloo
 const photoFor = p => photos.find(photo => photo.name.toLowerCase() === (aliases[p.name.toLowerCase()] || p.name).toLowerCase())?.image;
 
 const tokenKey = "harvest-customer-session";
+const previousToken = sessionStorage.getItem(tokenKey);
+if (previousToken && !localStorage.getItem(tokenKey)) localStorage.setItem(tokenKey, previousToken);
+sessionStorage.removeItem(tokenKey);
 async function request(path, { body, method = "GET", key } = {}) {
-  const token = sessionStorage.getItem(tokenKey);
+  const token = localStorage.getItem(tokenKey);
   const response = await fetch(apiBase + "/customer" + path, { method, headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}), ...(key ? { "Idempotency-Key": key } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
   const result = await response.json().catch(() => ({ error: { message: "The API is unavailable. Please try again." } }));
-  if (!response.ok) { if (response.status === 401 && path !== "/login") { sessionStorage.removeItem(tokenKey); window.dispatchEvent(new Event("customer-expired")); } throw new Error(result.error?.message || "Request failed"); }
+  if (!response.ok) { if (response.status === 401 && path !== "/login") { localStorage.removeItem(tokenKey); window.dispatchEvent(new Event("customer-expired")); } throw new Error(result.error?.message || "Request failed"); }
   return result.data;
 }
 export default function CustomerPortalPage() {
@@ -36,16 +39,16 @@ export default function CustomerPortalPage() {
   useEffect(() => {
     const expired = () => { setSession(null); setCart({}); setOrders([]); setSaved([]); setCatalog([]); setView("catalog"); setNotice(""); setNotes(""); setReview(false); setError("Your session expired. Please sign in again."); };
     window.addEventListener("customer-expired", expired);
-    if (sessionStorage.getItem(tokenKey)) request("/me").then(s => { setSession(s); return load(); }).catch(e => setError(e.message));
+    if (localStorage.getItem(tokenKey)) request("/me").then(s => { setSession(s); return load(); }).catch(e => setError(e.message));
     return () => window.removeEventListener("customer-expired", expired);
   }, []);
   useEffect(() => { key.current = null; setReview(false); }, [cart, delivery, notes]);
   async function login(e) {
     e.preventDefault(); setBusy(true); setError("");
-    try { const s = await request("/login", { method: "POST", body: { code } }); sessionStorage.setItem(tokenKey, s.token); setSession(s); await load(); }
+    try { const s = await request("/login", { method: "POST", body: { code } }); localStorage.setItem(tokenKey, s.token); setSession(s); await load(); }
     catch (e) { setError(e.message); } finally { setBusy(false); }
   }
-  async function logout() { try { await request("/logout", { method: "POST" }); } finally { sessionStorage.removeItem(tokenKey); setSession(null); setCart({}); setCatalog([]); setOrders([]); setSaved([]); setView("catalog"); setNotice(""); setError(""); setDelivery(""); setNotes(""); setReview(false); setCode(""); setSearch(""); setCategory(""); setSelectedUnits({}); } }
+  async function logout() { try { await request("/logout", { method: "POST" }); } finally { localStorage.removeItem(tokenKey); setSession(null); setCart({}); setCatalog([]); setOrders([]); setSaved([]); setView("catalog"); setNotice(""); setError(""); setDelivery(""); setNotes(""); setReview(false); setCode(""); setSearch(""); setCategory(""); setSelectedUnits({}); } }
   async function run(action) { setError(""); setNotice(""); setBusy(true); try { await action(); } catch (e) { setError(e.message); } finally { setBusy(false); } }
   function fillCart(items) { setSavedOpen(false); setSelectedUnits(Object.fromEntries(catalog.map(p => [p.id, p.unitOptions?.find(option => option.factor === 1 && option.label === (p.unit === "piece" ? "each" : p.unit))?.label]))); const available = items.filter(l => catalog.some(p => p.id === String(l.product))); setCart(Object.fromEntries(available.map(l => [String(l.product), l.quantity]))); setView("catalog"); setNotice(available.length === items.length ? "Order loaded. Review quantities and choose a delivery day." : "Available items loaded. Some items are no longer sold."); }
   async function reviewOrder() {
