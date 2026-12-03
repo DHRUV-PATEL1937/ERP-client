@@ -10,6 +10,7 @@ export const configs = {
       ["unit", "Unit", "unit"],
       ["price", "Selling price", "money", true],
       ["cost", "Purchase cost", "money"],
+      ["taxRate", "GST treatment", "tax"],
       ["reorderLevel", "Reorder threshold", "number"],
     ],
     columns: [
@@ -45,6 +46,7 @@ export const configs = {
     description: "Your partners in bringing better produce to market.",
     fields: [
       ["name", "Supplier name", "text", true],
+      ["abn", "Supplier ABN", "text"],
       ["email", "Email", "email"],
       ["phone", "Phone", "tel"],
       ["address", "Address", "text"],

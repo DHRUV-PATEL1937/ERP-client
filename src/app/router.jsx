@@ -11,6 +11,7 @@ const DashboardPage = lazy(() => import("../features/dashboard/DashboardPage"));
 const ResourcePage=lazy(()=>import("../features/resources/ResourcePage"));
 import { configs } from "../features/resources/config";
 const DocumentPage=lazy(()=>import("../features/orders/DocumentPage"));
+const DocumentPrintPage=lazy(()=>import("../features/orders/DocumentPrintPage"));
 import DemandPage from "../features/orders/DemandPage";
 
 import SettingsPage from "../features/administration/SettingsPage";
@@ -48,6 +49,7 @@ export const router = createBrowserRouter([
         element: <Shell />,
         children: [
           { path: "apps", element: <ApplicationsPage /> },
+          { path: "documents/:id/print", element: lazyScreen(DocumentPrintPage) },
           { path: "submissions", element: lazyScreen(SubmissionsPage) },
           { path: "new/:resource", element: lazyScreen(DocumentEditorPage) },
           { path: "edit/:id", element: lazyScreen(DocumentEditorPage) },

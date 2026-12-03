@@ -23,6 +23,7 @@ export const navigation = [
   ]],
   ["Buy", [
     ["Purchase orders", "/purchase-orders", Truck],
+    ["Supplier bills", "/vendor-invoices", Receipt],
   ]],
   ["Sell", [
     ["Orders", "/orders", ShoppingBasket],

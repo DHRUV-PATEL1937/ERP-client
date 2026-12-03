@@ -23,6 +23,7 @@ export default function DocumentPage() {
   const [action, setAction] = useState(null);
   const [amount, setAmount] = useState("");
   const [receipts, setReceipts] = useState({});
+  const [receiptReason, setReceiptReason] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const requestKey = useRef("");
@@ -58,6 +59,8 @@ export default function DocumentPage() {
           method: "POST",
           body: { action },
         });
+      else if (action === "finish-receipt")
+        result = await api(`/documents/${id}/complete-receipt`, {method:"POST",body:{reason:receiptReason}});
       else if (action === "receive")
         result = await api(`/documents/${id}/receive`, {
           method: "POST",
@@ -106,9 +109,7 @@ export default function DocumentPage() {
             </Link>
           </PermissionGate>
         )}
-        <Button variant="secondary" onClick={() => window.print()}>
-          Print document
-        </Button>
+        <Link className="button secondary" to={`/documents/${id}/print`}>{d.kind === "purchase" ? "Printable purchase order" : isInvoice ? "Printable invoice" : "Printable document"}</Link>
       </PageHeader>
       <div className="document-statusbar">
         <span className={d.status === "draft" ? "current" : ""}>Draft</span>
@@ -137,6 +138,7 @@ export default function DocumentPage() {
         </div>
       </div>
       <div className="detail-grid">
+        {d.receiptCloseReason && <p className="muted">Receiving finished: {d.receiptCloseReason}</p>}
         <section className="panel">
           <div className="panel-head">
             <div>
@@ -235,14 +237,15 @@ export default function DocumentPage() {
               d.kind === "purchase" && (
                 <Button onClick={() => open("receive")}>Receive goods</Button>
               )}
+            {d.kind === "purchase" && d.status === "partial" && <Button variant="secondary" onClick={()=>open("finish-receipt")}>Finish receiving short delivery</Button>}
             {["confirmed", "fulfilled", "received", "partial"].includes(
               d.status,
             ) &&
-              ["order", "purchase", "quote"].includes(d.kind) && (
+              ["order", "purchase", "quote"].includes(d.kind) && (d.kind !== "purchase" || d.status === "received") && (
                 <Button variant="secondary" onClick={() => open("invoice")}>
                   {d.kind === "quote"
                     ? "Convert to order"
-                    : "Create / view invoice"}
+                    : d.kind === "purchase" ? "Create / view supplier bill" : "Create / view invoice"}
                 </Button>
               )}
             {isInvoice && d.paid < d.total && d.status !== "draft" && (
@@ -297,7 +300,7 @@ export default function DocumentPage() {
           }
           onClose={() => !busy && setAction(null)}
         >
-          {action === "pay" ? (
+          {action === "finish-receipt" ? <><p>No further goods will be received against this order. The supplier bill will contain only quantities actually received.</p><Field label="Reason for short delivery"><textarea required minLength={3} maxLength={1000} value={receiptReason} onChange={e=>setReceiptReason(e.target.value)}/></Field></> : action === "pay" ? (
             <Field label={`Payment amount (${currency})`}>
               <input
                 type="number"

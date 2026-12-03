@@ -23,9 +23,9 @@ export default function SettingsPage() {
             setBusy(true);
             try {
               const body = Object.fromEntries(
-                ["name", "currency", "locale", "timezone"].map((k) => [
+                ["name", "currency", "locale", "timezone", "legalName", "abn", "address", "phone", "email", "documentTerms"].map((k) => [
                   k,
-                  values[k],
+                  values[k] || "",
                 ]),
               );
               const { data } = await api("/settings", {
@@ -77,6 +77,12 @@ export default function SettingsPage() {
               </Field>
             ))}
           </div>
+          <h2>Document identity</h2>
+          <p className="muted">Used on new documents. Saved documents keep their original identity.</p>
+          <div className="form-grid">
+            {[["legalName", "Legal business name"], ["abn", "ABN"], ["address", "Business address"], ["phone", "Business phone"], ["email", "Business email"]].map(([key,label]) => <Field key={key} label={label}><input type={key === "email" ? "email" : "text"} value={values[key] || ""} onChange={e => setValues({...values,[key]:e.target.value})}/></Field>)}
+          </div>
+          <Field label="Document terms"><textarea maxLength={4000} value={values.documentTerms || ""} onChange={e=>setValues({...values,documentTerms:e.target.value})}/></Field>
           <p className="muted">
             Changing the currency sets the default for new records. Existing
             transactions keep the currency they were created in. Locale and

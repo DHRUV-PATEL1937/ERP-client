@@ -32,7 +32,7 @@ export default function ResourceForm({ config, initial, onSave, onClose }) {
               key,
               type === "money"
                 ? Math.round(Number(values[key] || 0) * 100)
-                : type === "number"
+                : ["number", "tax"].includes(type)
                   ? Number(values[key] || 0)
                   : type === "date"
                     ? new Date(values[key]).toISOString()
@@ -57,6 +57,11 @@ export default function ResourceForm({ config, initial, onSave, onClose }) {
                 {["kg", "g", "piece", "bunch", "box", "bag", "pack", "punnet"].map((u) => (
                   <option key={u}>{u}</option>
                 ))}
+              </select>
+            ) : type === "tax" ? (
+              <select {...register(key)} defaultValue={defaults[key] ?? 0}>
+                <option value="0">GST-free (0%)</option>
+                <option value="10">GST included (10%)</option>
               </select>
             ) : type === "textarea" ? (
               <textarea {...register(key)} />
