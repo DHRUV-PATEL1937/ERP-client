@@ -69,13 +69,13 @@ export default function CustomerPortalPage() {
           <p className="eyebrow">HARVEST CUSTOMER PORTAL</p>
           <h1>Fresh produce for your business,<br />ordered in a minute.</h1>
           <p>Retailer and wholesaler accounts use their own prices and ordering rules.</p>
-          <Link to="/signup">New to Harvest? Apply for a retailer or wholesale account →</Link>
+          <Link to="/signup">New to Harvest? Create a retailer account or apply for wholesale →</Link>
         </section>
         <form onSubmit={login}>
           <h2>Welcome back</h2>
           <p>Sign in with the email address and password for your customer account.</p>
           <label>
-            Email address
+            Email / sign-in ID
             <input type="email" autoComplete="username" required maxLength={254} value={email} onChange={event => setEmail(event.target.value)} />
           </label>
           <label>Password<input type="password" autoComplete="current-password" required value={password} onChange={event => setPassword(event.target.value)} /></label>

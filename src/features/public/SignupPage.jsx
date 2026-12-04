@@ -91,7 +91,7 @@ export default function SignupPage() {
                   <label>Your name<input name="contactName" autoComplete="name" required maxLength={200} placeholder="Contact person"/></label>
                   <label>Phone<input name="phone" type="tel" autoComplete="tel" required maxLength={40} placeholder="Best contact number"/></label>
                 </div>
-                <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@business.com"/></label>
+                <label>Email address <span className="signup-required-note">Your sign-in ID</span><input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@business.com"/></label>
                 <label>Password<input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={200} placeholder="At least 10 characters"/></label>
                 <label>Confirm password<input name="confirmPassword" type="password" autoComplete="new-password" required minLength={10} maxLength={200} placeholder="Enter the same password again"/></label>
                 <label>Delivery address<input name="address" autoComplete="street-address" maxLength={1000} placeholder="Street, suburb and postcode"/></label>
