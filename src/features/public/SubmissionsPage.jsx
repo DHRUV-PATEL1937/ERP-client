@@ -19,8 +19,6 @@ const fields = {
 
 export default function SubmissionsPage() {
   const queryClient = useQueryClient();
-  const [issuedCodes,setIssuedCodes]=useState({});
-  const [copiedId,setCopiedId]=useState("");
   const { data, error, isPending, refetch } = useQuery({
     queryKey: ["submissions"],
     queryFn: () => api("/submissions"),
@@ -31,16 +29,15 @@ export default function SubmissionsPage() {
   });
   const approve = useMutation({
     mutationFn: id => api(`/submissions/${id}/approve`, { method: "POST" }),
-    onSuccess: (result,id) => { setIssuedCodes(current=>({...current,[id]:result.data.orderingCode})); queryClient.invalidateQueries({ queryKey: ["submissions"] }); },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["submissions"] }),
   });
-  async function copyCode(id,code){try{await navigator.clipboard.writeText(code);setCopiedId(id)}catch{setCopiedId("")}}
 
   return (
     <>
       <PageHeader
         eyebrow="ADMINISTRATION"
         title="Account applications & enquiries"
-        description="Approve retailer and wholesaler applications to create customer access and issue a one-time ordering code."
+        description="Retailers create accounts immediately. Review and approve wholesale applications to enable their email and password sign-in."
       />
       {isPending && <Loading />}
       {error && <ErrorState error={error} retry={refetch} />}
@@ -69,11 +66,11 @@ export default function SubmissionsPage() {
             </dl>
             {submission.status === "new" && (
               <footer className="panel-action-row">
-                {submission.kind === "trade" ? <Button disabled={approve.isPending} onClick={() => approve.mutate(submission._id)}>{approve.isPending&&approve.variables===submission._id?"Creating customer…":"Approve & create customer"}</Button> : <Button disabled={review.isPending} onClick={() => review.mutate(submission._id)}>{review.isPending&&review.variables===submission._id?"Marking reviewed…":"Mark reviewed"}</Button>}
+                {submission.kind === "trade" && submission.data.customerType === "wholesaler" ? <Button disabled={approve.isPending} onClick={() => approve.mutate(submission._id)}>{approve.isPending&&approve.variables===submission._id?"Approving…":"Approve wholesale access"}</Button> : <Button disabled={review.isPending} onClick={() => review.mutate(submission._id)}>{review.isPending&&review.variables===submission._id?"Marking reviewed…":"Mark reviewed"}</Button>}
                 {((approve.isError&&approve.variables===submission._id)||(review.isError&&review.variables===submission._id))&&<p className="panel-feedback error-text" role="alert">{approve.isError&&approve.variables===submission._id?approve.error.message:review.error.message}</p>}
               </footer>
             )}
-            {issuedCodes[submission._id]&&<aside className="submission-issued-code" role="status"><div><strong>Customer access is ready</strong><small>Share this one-time ordering code with the applicant. It is shown only now.</small></div><code>{issuedCodes[submission._id]}</code><Button className="secondary" onClick={()=>copyCode(submission._id,issuedCodes[submission._id])}>{copiedId===submission._id?"Copied":"Copy code"}</Button><small>They can sign in at /customer. Set tier prices and minimums in Admin → Retailer & wholesale pricing before they order.</small></aside>}
+            {submission.status === "reviewed" && submission.customer && <aside className="panel-feedback" role="status"><strong>Customer access is active.</strong> They sign in at /customer with their application email and password. Manage pricing and minimums in Admin → Retailer & wholesale pricing.</aside>}
           </article>
         ))}
       </div>
