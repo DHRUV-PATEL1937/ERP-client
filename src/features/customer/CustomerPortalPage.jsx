@@ -69,7 +69,7 @@ export default function CustomerPortalPage() {
           <p className="eyebrow">HARVEST CUSTOMER PORTAL</p>
           <h1>Fresh produce for your business,<br />ordered in a minute.</h1>
           <p>Retailer and wholesaler accounts use their own prices and ordering rules.</p>
-          <Link to="/market/wholesale/apply">Apply for a wholesale account →</Link>
+          <Link to="/signup">New to Harvest? Apply for a retailer or wholesale account →</Link>
         </section>
         <form onSubmit={login}>
           <h2>Welcome back</h2>

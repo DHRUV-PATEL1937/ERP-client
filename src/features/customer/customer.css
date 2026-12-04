@@ -38,3 +38,13 @@
   .customer-dialog-backdrop{padding:12px}
   .customer-dialog{padding:18px}
 }
+
+/* Glass treatment for the customer ordering surfaces, preserving strong contrast. */
+.customer-app{background:linear-gradient(145deg,#f8fbf7,#f2f6f1)}
+.customer-top{background-color:#155831eF;background-image:radial-gradient(#ffffff19 1px,transparent 1px),linear-gradient(120deg,#155831f2,#12492ee8);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+.customer-start,.customer-search,.customer-basket>h2{background:rgba(255,255,255,.88);backdrop-filter:blur(18px) saturate(1.22);-webkit-backdrop-filter:blur(18px) saturate(1.22)}
+.customer-sections,.customer-basket{background:rgba(250,252,249,.9)}
+.customer-product-card{background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(248,251,247,.88));border-color:#ffffff;box-shadow:0 9px 22px #233f2910,inset 0 1px #fff}
+.customer-product-card.is-selected{box-shadow:0 0 0 1px #237447,0 9px 24px #23744718,inset 0 1px #fff}
+.customer-basket-footer{background:rgba(255,255,255,.9);backdrop-filter:blur(18px) saturate(1.18);-webkit-backdrop-filter:blur(18px) saturate(1.18)}
+.customer-login form{background:linear-gradient(145deg,#ffffffdd,#ffffff9e);border-color:#ffffff;backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35);box-shadow:0 24px 70px #294c3518,inset 0 1px #fff}

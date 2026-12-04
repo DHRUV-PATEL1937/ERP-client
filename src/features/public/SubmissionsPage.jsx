@@ -2,10 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Badge, Button, Empty, ErrorState, Loading, PageHeader } from "../../components/ui";
 import { api } from "../../lib/api";
 
-const kinds = { trade: "Trade application", contact: "Enquiry", newsletter: "Newsletter signup" };
+const kinds = { trade: "Account application", contact: "Enquiry", newsletter: "Newsletter signup" };
 const fields = {
   businessName: "Business name",
   abn: "ABN",
+  customerType: "Account type",
   name: "Name",
   contactName: "Contact name",
   email: "Email",
@@ -46,7 +47,7 @@ export default function SubmissionsPage() {
             <header className="panel-head">
               <div>
                 <h2>{submission.data.businessName || submission.data.name || submission.data.email}</h2>
-                <p>{kinds[submission.kind]} · {new Date(submission.createdAt).toLocaleString()}</p>
+                <p>{submission.kind === "trade" ? `${submission.data.customerType === "retailer" ? "Retailer" : "Wholesaler"} application` : kinds[submission.kind]} · {new Date(submission.createdAt).toLocaleString()}</p>
               </div>
               <Badge value={submission.status} />
             </header>

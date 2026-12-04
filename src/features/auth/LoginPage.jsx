@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Sprout, ArrowRight, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../app/providers";
 import { Button, Field } from "../../components/ui";
@@ -86,6 +86,7 @@ export default function LoginPage() {
             Need access or a password reset? Contact your organization
             administrator.
           </small>
+          <Link className="login-customer-signup" to="/signup">Applying for a retailer or wholesale account?</Link>
         </form>
       </div>
     </div>

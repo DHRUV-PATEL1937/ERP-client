@@ -8,6 +8,7 @@ const CustomerPortalPage = lazy(() => import("../features/customer/CustomerPorta
 const PublicSitePage = lazy(() => import("../features/public/PublicSitePage"));
 const SubmissionsPage = lazy(() => import("../features/public/SubmissionsPage"));
 const LandingPage=lazy(()=>import("../features/public/LandingPage"));
+const SignupPage=lazy(()=>import("../features/public/SignupPage"));
 const DashboardPage = lazy(() => import("../features/dashboard/DashboardPage"));
 const ResourcePage=lazy(()=>import("../features/resources/ResourcePage"));
 import { configs } from "../features/resources/config";
@@ -53,6 +54,7 @@ const lazyScreen = (Component, { key, ...props } = {}) => (
 );
 export const router = createBrowserRouter([
   { path: "/", element: lazyScreen(LandingPage) },
+  { path: "/signup", element: lazyScreen(SignupPage) },
   { path: "/login", element: <LoginPage /> },
   { path: "/order", element: lazyScreen(CustomerPortalPage) },
   { path: "/customer", element: lazyScreen(CustomerPortalPage) },
