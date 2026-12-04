@@ -180,3 +180,66 @@ tbody tr:hover td{background:#f6faf5}
 @media(max-width:520px){.market-landing header nav{gap:8px}.market-join{font-size:11px;padding:8px 10px}.market-entry article{padding:18px}.signup-header{height:64px}.signup-back{font-size:11px}.signup-story h1{font-size:39px}.signup-points{grid-template-columns:1fr}.signup-points>div:nth-child(2){display:none}.signup-card{padding:20px 16px}.signup-type-picker button{padding:9px 7px}.signup-type-copy small{font-size:9px}.signup-form-row{grid-template-columns:1fr;gap:12px}}
 @media(prefers-reduced-transparency:reduce){.sidebar,.topbar,.panel,.metric,.signup-card,.market-entry article,.customer-start,.customer-search,.customer-login form{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* High-contrast Harvest refresh: make the new visual direction unmistakable. */
+:root{--ink:#16271d;--muted:#718075;--green:#17734b;--green-dark:#104d35;--canvas:#f2f5f0;--line:#dfe7df;--line-strong:#cbd8ce;--glass:rgba(255,255,255,.72);--glass-shadow:0 24px 70px rgba(11,44,28,.13),inset 0 1px rgba(255,255,255,.95)}
+body{background:radial-gradient(ellipse at 78% 3%,#e2ece1 0,transparent 34%),#f2f5f0}
+
+/* The staff login becomes a true branded entry point with a forest panel and floating glass form. */
+.login.login{min-height:100dvh;grid-template-columns:minmax(0,1.08fr) minmax(470px,.92fr);background:#f3f6f2}
+.login.login .login-story{isolation:isolate;background:radial-gradient(ellipse at 8% 100%,#2b7450 0,transparent 47%),linear-gradient(145deg,#102d20 0%,#17472f 58%,#215d3e 100%);color:#f3f7f1;padding:clamp(38px,7vw,100px);}
+.login.login .login-story:before{content:"";position:absolute;z-index:-1;width:min(54vw,720px);aspect-ratio:1;border:1px solid #c8dfc233;border-radius:50%;right:-23%;bottom:-46%;box-shadow:0 0 0 48px #c8dfc214,0 0 0 100px #c8dfc20d,0 0 0 160px #c8dfc20a}
+.login.login .login-story:after{z-index:-1;right:-4%;bottom:-8%;width:290px;height:290px;border:1px solid #eaf4e233;box-shadow:0 0 0 34px #eaf4e212,0 0 0 72px #eaf4e20b;opacity:1}
+.login.login .login-story .brand{color:#fff;font-size:32px}.login.login .login-story .brand svg{color:#b8e0b5}.login.login .login-story .brand>span{color:#c5d8c6}
+.login.login .login-story .eyebrow{color:#b9d59f}.login.login .login-story h1{max-width:720px;font-size:clamp(58px,7vw,104px);line-height:.98;letter-spacing:-.075em;font-weight:620;color:#f4f8f3;margin:24px 0 28px}
+.login.login .login-story p{max-width:420px;color:#d0dfd1;font-size:17px;line-height:1.7}.login.login .login-story small{color:#b8d0ba}
+.login.login .login-form{position:relative;padding:clamp(24px,6vw,88px);background:radial-gradient(ellipse at 95% 4%,#dcebdd 0,transparent 42%),#f3f6f2}
+.login.login .login-form form{position:relative;width:min(500px,100%);max-width:500px;padding:clamp(28px,4vw,52px);border:1px solid #ffffffd9;border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.64));box-shadow:0 28px 90px #1d493019,inset 0 1px #fff;backdrop-filter:blur(32px) saturate(1.3);-webkit-backdrop-filter:blur(32px) saturate(1.3)}
+.login.login .login-form form:before{content:"HARVEST  /  BUSINESS WORKSPACE";display:block;margin-bottom:26px;color:#66836b;font-size:10px;font-weight:800;letter-spacing:.17em}
+.login.login .login-form form>svg{width:44px;height:44px;padding:10px;border-radius:15px;background:#e5f0e3;color:#1b7049!important}
+.login.login .login-form h2{margin-top:18px;font-size:clamp(32px,3vw,42px);letter-spacing:-.06em;font-weight:650}
+.login.login .login-form form>p{margin:8px 0 30px;color:#768379;font-size:14px}
+.login.login .login-form form label{color:#3c5545;font-size:12px;font-weight:650}
+.login.login .login-form input{min-height:50px;border:1px solid #d8e3d9;border-radius:12px;background:#ffffffd9;padding:12px 14px}
+.login.login .login-form input:focus{border-color:#4b916a;box-shadow:0 0 0 4px #2d8b571a}
+.login.login .login-form .button{min-height:52px;border-radius:12px;background:linear-gradient(120deg,#218052,#12613e);box-shadow:0 9px 20px #1665422a,inset 0 1px #ffffff4d;font-size:13px}
+.login.login .login-form .login-note{margin:22px 0;color:#56745d;font-size:11px}
+.login.login .login-form form>small{font-size:11px;color:#7d887f}
+.login.login .login-form .login-customer-signup{display:flex;margin-top:16px;padding-top:17px;border-top:1px solid #e4ebe4;font-size:12px;font-weight:700}
+
+/* Distinctive workspace shell: rich navigation rail, soft glass chrome, clearer work surfaces. */
+.workspace.workspace{background:linear-gradient(135deg,#f1f5f0,#f7f8f5 55%,#edf3ed)}
+.workspace .sidebar{width:264px;background:linear-gradient(180deg,#123825 0%,#17472f 56%,#123a28 100%);border:0;color:#e8f1e8;box-shadow:12px 0 36px #123b2817;backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3)}
+.workspace .sidebar .brand{color:#f4f8f2}.workspace .sidebar .brand-mark{background:#e3f1df;color:#17613d}
+.workspace .sidebar .organization{border-color:#ffffff20;background:#ffffff0d;color:#f0f6ef}
+.workspace .sidebar .org-avatar{background:#dcebd7;color:#1e5a39}
+.workspace .sidebar .nav-label,.workspace .sidebar .nav-group-toggle{color:#9db9a2}
+.workspace .sidebar .nav-group a{color:#c8d9cb}
+.workspace .sidebar .nav-group a:hover{background:#ffffff12;color:#fff}
+.workspace .sidebar .nav-group a.active{background:linear-gradient(110deg,#d8edcf,#e9f4e3);color:#16482f;box-shadow:0 5px 18px #071e1226;font-weight:750}
+.workspace .sidebar .sidebar-bottom{border-color:#ffffff20;background:#0e2b1e66;color:#e8f1e8}
+.workspace .sidebar .sidebar-bottom button{color:inherit}
+.workspace .main{background:transparent}
+.workspace .topbar{height:70px;background:#ffffffa8;border-bottom:1px solid #dfe8e0;box-shadow:0 4px 20px #183d2705;backdrop-filter:blur(28px) saturate(1.3);-webkit-backdrop-filter:blur(28px) saturate(1.3)}
+.workspace .page{padding:clamp(24px,3vw,44px) clamp(20px,3.2vw,52px) 50px}
+.workspace .page-header{margin-bottom:28px}.workspace .page-header h1{font-size:clamp(28px,2.5vw,38px);letter-spacing:-.055em}
+.workspace .panel,.workspace .metric,.workspace .record-sheet,.workspace .submission-card{border:1px solid #ffffffd9;border-radius:20px;background:linear-gradient(145deg,#ffffffde,#ffffffa8);box-shadow:0 14px 42px #173c270c,inset 0 1px #fff;backdrop-filter:blur(22px) saturate(1.12);-webkit-backdrop-filter:blur(22px) saturate(1.12)}
+.workspace .panel-head{padding:21px 23px;background:#ffffff40}.workspace .metric{padding:21px;border-radius:18px}.workspace .metric>strong{font-size:clamp(28px,2.4vw,36px);color:#17432d}
+.workspace .table-wrap{border:1px solid #ffffffd9;border-radius:17px;background:#ffffffb5;box-shadow:0 12px 35px #163a2609;overflow:auto}
+.workspace .table-wrap thead th{padding:14px 15px;background:#eaf1e9c9;color:#607365}
+.workspace .table-wrap tbody td{padding:14px 15px}
+.workspace .button:not(.secondary):not(.quiet){background:linear-gradient(120deg,#218052,#12613e);box-shadow:0 5px 14px #16654221,inset 0 1px #ffffff4d}
+.workspace .button.secondary{background:#ffffffa8;border-color:#d8e4d9;box-shadow:0 3px 9px #14351e08}
+
+/* Keep the customer portal visually related while retaining its faster, catalogue-first layout. */
+.customer-app.customer-app{background:linear-gradient(140deg,#f0f5ef,#f8f8f5 55%,#edf3ed)}
+.customer-app .customer-top{background:linear-gradient(110deg,#123b27ed,#1a6140ed);box-shadow:0 8px 24px #113c2718}
+.customer-app .customer-start{border:1px solid #ffffffcc;border-radius:15px;margin:10px;background:#ffffffc4;box-shadow:0 10px 28px #1839230b}
+.customer-app .customer-sections,.customer-app .customer-basket{background:#ffffffa6;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.customer-app .customer-product-card{border:1px solid #ffffff;background:linear-gradient(145deg,#fff,#ffffffb5);border-radius:19px;box-shadow:0 10px 26px #183c270c,inset 0 1px #fff}
+.customer-app .customer-product-card:hover{transform:translateY(-2px);box-shadow:0 16px 34px #183c2718}
+.customer-app .customer-product-photo{border-radius:14px}
+.customer-app .customer-basket>h2,.customer-app .customer-basket-footer{background:#ffffffc9;backdrop-filter:blur(18px)}
+
+@media(max-width:760px){.login.login{grid-template-columns:1fr;min-height:100dvh}.login.login .login-story{display:flex;min-height:230px;padding:25px 24px 28px}.login.login .login-story>.brand{font-size:23px}.login.login .login-story>.brand>span{display:none}.login.login .login-story>div:nth-child(2){margin-top:32px}.login.login .login-story h1{font-size:clamp(40px,11vw,58px);margin:12px 0}.login.login .login-story p{font-size:13px;line-height:1.5}.login.login .login-story .login-line,.login.login .login-story>small{display:none}.login.login .login-form{min-height:auto;padding:20px 16px 36px;margin-top:-15px;background:transparent}.login.login .login-form form{padding:25px 22px;border-radius:23px}.workspace .sidebar{width:min(84vw,310px)}.workspace .page{padding:22px 16px 34px}}
+@media(prefers-reduced-transparency:reduce){.login.login .login-form form,.workspace .sidebar,.workspace .topbar,.workspace .panel,.workspace .metric,.customer-app .customer-sections,.customer-app .customer-basket{backdrop-filter:none;-webkit-backdrop-filter:none}}
