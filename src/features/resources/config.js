@@ -6,6 +6,8 @@ export const configs = {
     fields: [
       ["name", "Product name", "text", true],
       ["sku", "SKU", "text", true],
+      ["familyName", "Product family", "text"],
+      ["grade", "Grade", "text"],
       ["category", "Category", "text"],
       ["unit", "Unit", "unit"],
       ["price", "Selling price", "money", true],
@@ -155,6 +157,8 @@ export const configs = {
       ["unit", "UNIT"],
       ["stock", "ON HAND"],
       ["reorderLevel", "REORDER AT"],
+      ["allocated", "ALLOCATED"],
+      ["available", "AVAILABLE"],
     ],
   },
 };

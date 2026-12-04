@@ -29,8 +29,10 @@ export default function OrderForm({ config, initial = {}, onSave, onClose }) {
   } = useForm({
     defaultValues: {
       contact: initial.contact || "",
+      supplierDesk:initial.supplierDesk||"",
       lines: initial.lines?.map((l) => ({
         ...l,
+        quantity:l.enteredQuantity??l.quantity,
         price: (l.price || 0) / 100,
       })) || [{ product: "", quantity: 1, price: 0 }],
       deliveryDate:
@@ -55,10 +57,13 @@ export default function OrderForm({ config, initial = {}, onSave, onClose }) {
             }
             const body = {
               contact: values.contact,
+              ...(config.supplier && values.supplierDesk ? {supplierDesk:values.supplierDesk}:{}),
               notes: values.notes,
               lines: values.lines.map((l) => ({
                 product: l.product,
                 quantity: Number(l.quantity),
+                ...(!config.supplier && l.salesUnit ? {salesUnit:l.salesUnit}:{}),
+                ...(!config.supplier && l.manualPrice!==undefined && l.manualPrice!=="" ? {manualPrice:Math.round(Number(l.manualPrice)*100)}:{}),
                 ...(config.supplier
                   ? { price: Math.round(Number(l.price) * 100) }
                   : {}),
@@ -98,6 +103,7 @@ export default function OrderForm({ config, initial = {}, onSave, onClose }) {
                 {...register("deliveryDate", { required: true })}
               />
             </Field>
+            {config.supplier && config.singular === "purchase order" && <Field label="Supplier desk (optional)"><LookupSelect resource="supplier-desks" label="Supplier desk" value={watch("supplierDesk")} initialLabel={initial.supplierDeskName} onChange={v=>setValue("supplierDesk",v,{shouldDirty:true})}/></Field>}
             <Field
               label={
                 config.singular === "quote"
@@ -112,8 +118,8 @@ export default function OrderForm({ config, initial = {}, onSave, onClose }) {
         <section className="form-section-block">
           <h2>Product lines</h2>
           <p className="muted">
-            Use the product base unit. Sales prices are resolved by the server
-            for the delivery date, including customer-specific price rules.
+            Choose a sellable unit and enter its quantity. The server records
+            the matching stock conversion and applies this client’s agreed price.
           </p>
           {fields.map((field, i) => (
             <div
@@ -129,6 +135,7 @@ export default function OrderForm({ config, initial = {}, onSave, onClose }) {
                   initialLabel={productInfo[watch(`lines.${i}.product`)]?.label}
                   onChange={(v, row) => {
                     setValue(`lines.${i}.product`, v, { shouldDirty: true });
+                    setValue(`lines.${i}.salesUnit`,row?.unitOptions?.find(u=>u.code===row?.unit)?.code || row?.unitOptions?.[0]?.code || row?.unit);
                     setValue(`lines.${i}.price`, (row?.cost || 0) / 100, {
                       shouldDirty: true,
                     });
@@ -136,8 +143,9 @@ export default function OrderForm({ config, initial = {}, onSave, onClose }) {
                   }}
                 />
               </Field>
+              {!config.supplier && productInfo[watch(`lines.${i}.product`)]?.unitOptions?.length>0 && <Field label={`Selling unit ${i+1}`}><select {...register(`lines.${i}.salesUnit`)}>{productInfo[watch(`lines.${i}.product`)].unitOptions.map(u=><option key={u.code} value={u.code}>{u.label} ({u.factor} base units)</option>)}</select></Field>}
               <Field
-                label={`Quantity${productInfo[watch(`lines.${i}.product`)]?.unit ? " (" + productInfo[watch(`lines.${i}.product`)].unit + ")" : ""}`}
+                label={`Quantity${productInfo[watch(`lines.${i}.product`)]?.unitOptions?.find(u=>u.code===watch(`lines.${i}.salesUnit`))?.label||productInfo[watch(`lines.${i}.product`)]?.unit ? " (" + (productInfo[watch(`lines.${i}.product`)]?.unitOptions?.find(u=>u.code===watch(`lines.${i}.salesUnit`))?.label||productInfo[watch(`lines.${i}.product`)]?.unit) + ")" : ""}`}
               >
                 <input
                   type="number"
@@ -151,6 +159,7 @@ export default function OrderForm({ config, initial = {}, onSave, onClose }) {
                   })}
                 />
               </Field>
+              {!config.supplier&&<Field label="Override selling price (optional)"><input type="number" min="0" max="1000000" step="0.01" placeholder="Use agreed or catalogue price" {...register(`lines.${i}.manualPrice`)}/></Field>}
               {config.supplier && (
                 <Field label="Unit price">
                   <input
@@ -192,7 +201,7 @@ export default function OrderForm({ config, initial = {}, onSave, onClose }) {
                   Math.round(
                     (config.supplier
                       ? Number(line.price || 0) * 100
-                      : productInfo[line.product]?.price || 0) *
+                      : line.manualPrice!==undefined&&line.manualPrice!==""?Number(line.manualPrice)*100:(productInfo[line.product]?.unitOptions?.find(u=>u.code===line.salesUnit)?.price??(productInfo[line.product]?.price||0)*(productInfo[line.product]?.unitOptions?.find(u=>u.code===line.salesUnit)?.factor||1))) *
                       Number(line.quantity || 0),
                   ),
                 0,

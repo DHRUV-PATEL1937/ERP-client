@@ -17,7 +17,7 @@ import {
 } from "../../components/ui";
 import OperationalTable from "../../components/tables/OperationalTable";
 import ResourceForm from "../../components/forms/ResourceForm";
-export default function ResourcePage({ resource }) {
+export default function ResourcePage({ resource, inStock = false }) {
   const config = configs[resource],
     [params, setParams] = useSearchParams(),
     navigate = useNavigate(),
@@ -46,6 +46,7 @@ export default function ResourcePage({ resource }) {
     sort: sort.key,
     direction: sort.direction,
   });
+  if(inStock)filters.set('inStock','true');
   for (const key of ["status", "contact", "category", "lowStock"])
     if (params.has(key)) filters.set(key, params.get(key));
   const query = useQuery({
@@ -102,7 +103,7 @@ export default function ResourcePage({ resource }) {
       ? ["draft", "confirmed", "partial", "received", "cancelled"]
       : ["invoices", "vendor-invoices"].includes(resource)
         ? ["draft", "issued", "confirmed", "partial", "paid"]
-        : ["draft", "confirmed", "fulfilled", "cancelled"];
+        : ["draft", "confirmed", "part-delivered", "fulfilled", "cancelled"];
   return (
     <>
       <PageHeader
@@ -110,6 +111,9 @@ export default function ResourcePage({ resource }) {
         title={config.title}
         description={config.description}
       >
+        {resource==='orders' && <><Link className="button secondary" to="/orders/summary">Grid view</Link><Link className="button secondary" to="/orders/packing-slips">Packing slips</Link></>}
+        {resource==='purchase-orders' && <Link className="button secondary" to="/purchase-orders/summary">Day summary</Link>}
+        {resource==='inventory' && <Link className="button secondary" to={inStock?'/inventory':'/inventory/in-stock'}>{inStock?'Every item':'What we hold'}</Link>}
         <Button
           variant="secondary"
           onClick={() =>

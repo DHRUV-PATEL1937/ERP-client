@@ -1,0 +1,10 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "../../lib/api";
+import { date,money } from "../../lib/format";
+import { useAuth } from "../../app/providers";
+import { Empty,ErrorState,Field,Loading,PageHeader } from "../../components/ui";
+
+const monday=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toISOString().slice(0,10);};
+export default function ClientWeekPage(){const {id}=useParams(),{session}=useAuth(),[week,setWeek]=useState(monday());const q=useQuery({queryKey:["client-week",id,week],queryFn:()=>api(`/clients/${id}/week?week=${week}`)});const data=q.data?.data;return <><PageHeader eyebrow="CLIENT / WEEK" title={data?.contact?.name||"Client activity"} description="Committed orders, actual delivery runs, and linked invoices for the selected business week."><Field label="Week starting"><input type="date" value={week} onChange={e=>setWeek(e.target.value)}/></Field><Link className="button secondary" to={`/records/customers/${id}`}>Client record</Link></PageHeader>{q.isPending?<Loading/>:q.error?<ErrorState error={q.error} retry={q.refetch}/>:<><div className="panel-grid"><section className="panel"><h2>Orders · {data.orders.length}</h2>{data.orders.length?data.orders.map(d=><p key={d._id}><Link to={`/documents/${d._id}`}>{d.number}</Link> · {date(d.deliveryDate)} · {d.status}</p>):<Empty title="No orders in this week"/>}</section><section className="panel"><h2>Delivery runs · {data.deliveries.length}</h2>{data.deliveries.length?data.deliveries.map(r=><div key={r._id} className="history-row"><strong>{r.number}</strong><span>{date(r.date)} · {r.lines.length} lines</span></div>):<Empty title="No deliveries recorded"/>}</section></div><section className="panel"><h2>Invoices · {data.invoices.length}</h2>{data.invoices.length?data.invoices.map(i=><p key={i._id}><Link to={`/documents/${i._id}`}>{i.number}</Link> · {i.status} · {money(i.total,session.organization,i.currency)}</p>):<Empty title="No linked invoices"/>}</section></>}</>;}

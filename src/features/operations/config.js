@@ -21,6 +21,7 @@ export const operationConfigs = {
     fields: [
       ["name", "Category name", "text", true],
       ["description", "Description", "textarea"],
+      ["sortOrder", "Sort order", "number"],
     ],
     columns: [
       ["name", "CATEGORY"],
@@ -35,6 +36,9 @@ export const operationConfigs = {
     fields: [
       ["product", "Product", "reference", true, "products"],
       ["supplier", "Supplier", "reference", true, "suppliers"],
+      ["desk", "Supplier desk (optional)", "reference", false, "supplier-desks"],
+      ["packLabel", "Pack label", "text"],
+      ["effectiveFrom", "Price effective from", "date"],
       ["price", "Price per base unit", "money", true],
       ["packQuantity", "Pack quantity (base units)", "quantity", true],
       ["minimumQuantity", "Minimum order (base units)", "quantity", true],
@@ -44,6 +48,7 @@ export const operationConfigs = {
     columns: [
       ["productName", "PRODUCT", "product"],
       ["supplierName", "SUPPLIER", "supplier"],
+      ["deskName", "DESK"],
       ["price", "PRICE / BASE UNIT", "money"],
       ["packQuantity", "PACK QTY"],
       ["minimumQuantity", "MINIMUM QTY"],

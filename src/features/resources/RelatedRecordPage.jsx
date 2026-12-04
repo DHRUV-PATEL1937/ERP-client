@@ -73,6 +73,7 @@ export default function RelatedRecordPage() {
               >
                 Supplier catalogue
               </Link>
+              <Link className="button secondary" to={`/supplier-desks?supplier=${id}`}>Supplier desks</Link>
             </>
           )}
           {product && (
@@ -85,7 +86,7 @@ export default function RelatedRecordPage() {
           )}
         </PermissionGate>
       </PageHeader>
-      {product && <ProductImage product={record} />}
+      {product && <><Link className="button secondary" to={`/catalogue/${id}`}>Manage grades, units & costs</Link><ProductImage product={record} /></>}
       <section className="panel record-sheet">
         <dl>
           {product ? (
@@ -156,12 +157,14 @@ export default function RelatedRecordPage() {
             >
               Stock movements →
             </Link>
-            <Link className="related-pill" to={`/pricing?product=${id}`}>
+            <Link className="related-pill" to={`/pricing-rules?product=${id}`}>
               Effective prices →
             </Link>
           </>
         ) : resource === "customers" ? (
           <>
+            <Link className="related-pill" to={`/clients/${id}/prices`}>Agreed prices →</Link>
+            <Link className="related-pill" to={`/clients/${id}/week`}>Client week →</Link>
             <Link className="related-pill" to={`/orders?contact=${id}`}>
               All orders →
             </Link>

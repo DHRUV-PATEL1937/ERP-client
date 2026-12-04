@@ -25,17 +25,28 @@ export const navigation = [
     ["Purchase orders", "/purchase-orders", Truck],
     ["Supplier bills", "/vendor-invoices", Receipt],
   ]],
+  ["Driver", [
+    ["Pick stock", "/driver/pick-stock", Truck],
+    ["Deliver orders", "/driver/deliver-orders", Truck],
+    ["Recent deliveries", "/driver/recent-deliveries", Truck],
+  ]],
   ["Sell", [
     ["Orders", "/orders", ShoppingBasket],
+    ["Order grid", "/orders/summary", Layers],
+    ["Backorders", "/orders/backorders", ShoppingBasket],
     ["Clients", "/customers", Users],
     ["Quotes", "/quotes", FileText],
     ["Weekly pricing", "/pricing", Coins],
+    ["Effective price rules", "/pricing-rules", Coins],
     ["Invoices", "/invoices", Receipt],
+    ["Bill week", "/invoices/weekly", Receipt],
+    ["Invoice ageing", "/invoices/ageing", Receipt],
   ]],
   ["Catalogue", [
     ["Products", "/products", Package],
     ["Categories", "/categories", Layers],
     ["Suppliers", "/suppliers", Store],
+    ["Supplier desks", "/supplier-desks", Store],
     ["Inventory", "/inventory", Boxes],
     ["Freshness", "/freshness", Leaf],
   ]],
@@ -49,6 +60,7 @@ export const navigation = [
   ]],
   ["Admin", [
     ["Settings", "/settings", Settings],
+    ["Units", "/units", Layers],
     ["Users", "/users", Users, true],
   ]],
 ];

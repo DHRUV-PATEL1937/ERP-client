@@ -10,7 +10,7 @@ export default function CatalogueCard({
     ? product.unitOptions
     : [{ label: baseLabel, factor: 1 }];
   const unit = options.find(option => option.label === selectedUnit) || options[0];
-  const whole = unit.label !== "kg" && unit.label !== "g" && product.referenceSample;
+  const whole = unit.fractional === false || (unit.fractional == null && unit.label !== "kg" && unit.label !== "g" && product.referenceSample);
   const displayedQuantity = Number((Number(quantity || 0) / unit.factor).toFixed(6));
 
   function updateQuantity(value) {
@@ -45,7 +45,7 @@ export default function CatalogueCard({
         </fieldset>
       )}
       <div className="customer-card-bottom">
-        <small>per {unit.label}{showPrices ? " · " + money(product.price * unit.factor, organization, product.currency) : ""}</small>
+      <small>per {unit.label}{showPrices ? " · " + money(unit.price ?? product.price * unit.factor, organization, product.currency) : ""}</small>
         <div className="customer-quantity">
           {quantity > 0 && (
             <button className="customer-minus" aria-label={"Remove one " + product.name} onClick={() => updateQuantity(Math.max(0, displayedQuantity - 1))}>

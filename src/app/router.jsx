@@ -12,6 +12,19 @@ const ResourcePage=lazy(()=>import("../features/resources/ResourcePage"));
 import { configs } from "../features/resources/config";
 const DocumentPage=lazy(()=>import("../features/orders/DocumentPage"));
 const DocumentPrintPage=lazy(()=>import("../features/orders/DocumentPrintPage"));
+const CataloguePage=lazy(()=>import("../features/products/CataloguePage"));
+const UnitsPage=lazy(()=>import("../features/products/CataloguePage").then(m=>({default:m.UnitsPage})));
+const SupplierDesksPage=lazy(()=>import("../features/resources/SupplierDesksPage"));
+const DriverPage=lazy(()=>import("../features/orders/DriverPage"));
+const AdHocDelivery=lazy(()=>import("../features/orders/DriverPage").then(m=>({default:m.AdHocDelivery})));
+const OrderGrid=lazy(()=>import("../features/orders/OrderWorklists").then(m=>({default:m.OrderGrid})));
+const PackingSlips=lazy(()=>import("../features/orders/OrderWorklists").then(m=>({default:m.PackingSlips})));
+const PurchaseSummary=lazy(()=>import("../features/orders/OrderWorklists").then(m=>({default:m.PurchaseSummary})));
+const WeeklyBilling=lazy(()=>import("../features/finance/BillingWorklists").then(m=>({default:m.WeeklyBilling})));
+const InvoiceAgeing=lazy(()=>import("../features/finance/BillingWorklists").then(m=>({default:m.InvoiceAgeing})));
+const AgreedPricesPage=lazy(()=>import("../features/finance/CustomerPricesPage"));
+const ClientWeekPage=lazy(()=>import("../features/finance/ClientWeekPage"));
+const WeeklyPricingPage=lazy(()=>import("../features/finance/WeeklyPricingPage"));
 import DemandPage from "../features/orders/DemandPage";
 
 import SettingsPage from "../features/administration/SettingsPage";
@@ -49,6 +62,27 @@ export const router = createBrowserRouter([
         element: <Shell />,
         children: [
           { path: "apps", element: <ApplicationsPage /> },
+          { path: "catalogue/:id", element: lazyScreen(CataloguePage) },
+          { path: "units", element: lazyScreen(UnitsPage) },
+          { path: "supplier-desks", element: lazyScreen(SupplierDesksPage) },
+          { path: "orders/summary", element: lazyScreen(OrderGrid) },
+          { path: "orders/backorders", element: lazyScreen(DriverPage,{view:'backorders'}) },
+          { path: "orders/packing-slips", element: lazyScreen(PackingSlips) },
+          { path: "documents/:id/packing-slip", element: lazyScreen(PackingSlips) },
+          { path: "documents/:id/delivery-slip", element: lazyScreen(PackingSlips,{delivery:true}) },
+          { path: "purchase-orders/summary", element: lazyScreen(PurchaseSummary) },
+          { path: "invoices/weekly", element: lazyScreen(WeeklyBilling) },
+          { path: "invoices/ageing", element: lazyScreen(InvoiceAgeing) },
+          { path: "pricing", element: lazyScreen(WeeklyPricingPage) },
+          { path: "pricing-rules", element: lazyScreen(OperationsPage,{key:"pricing",resource:"pricing"}) },
+          { path: "clients/:id/prices", element: lazyScreen(AgreedPricesPage) },
+          { path: "clients/:id/week", element: lazyScreen(ClientWeekPage) },
+          { path: "driver/pick-stock", element: lazyScreen(DriverPage,{view:'pick'}) },
+          { path: "driver/deliver-orders", element: lazyScreen(DriverPage) },
+          { path: "driver/deliver-orders/new", element: lazyScreen(AdHocDelivery) },
+          { path: "driver/deliver-orders/:id", element: lazyScreen(DriverPage) },
+          { path: "driver/recent-deliveries", element: lazyScreen(DriverPage,{view:'recent'}) },
+          { path: "inventory/in-stock", element: lazyScreen(ResourcePage,{resource:'inventory',inStock:true}) },
           { path: "documents/:id/print", element: lazyScreen(DocumentPrintPage) },
           { path: "submissions", element: lazyScreen(SubmissionsPage) },
           { path: "new/:resource", element: lazyScreen(DocumentEditorPage) },
@@ -59,7 +93,7 @@ export const router = createBrowserRouter([
             element: lazyScreen(OperationDetailPage),
           },
           { path: "credits", element: lazyScreen(CreditsPage) },
-          ...Object.keys(operationConfigs).map((resource) => ({
+          ...Object.keys(operationConfigs).filter(resource=>resource!=="pricing").map((resource) => ({
             path: resource,
             element: lazyScreen(OperationsPage, { key: resource, resource }),
           })),
