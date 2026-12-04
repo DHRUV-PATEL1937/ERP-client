@@ -30,6 +30,7 @@ export const configs = {
     description: "The people and kitchens you grow with.",
     fields: [
       ["name", "Client name", "text", true],
+      ["customerType", "Customer account", "select", true, ["retailer", "wholesaler"]],
       ["email", "Email", "email"],
       ["phone", "Phone", "tel"],
       ["address", "Address", "text"],

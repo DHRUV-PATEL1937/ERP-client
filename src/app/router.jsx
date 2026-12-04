@@ -7,6 +7,7 @@ import { Empty, PageHeader } from "../components/ui";
 const CustomerPortalPage = lazy(() => import("../features/customer/CustomerPortalPage"));
 const PublicSitePage = lazy(() => import("../features/public/PublicSitePage"));
 const SubmissionsPage = lazy(() => import("../features/public/SubmissionsPage"));
+const LandingPage=lazy(()=>import("../features/public/LandingPage"));
 const DashboardPage = lazy(() => import("../features/dashboard/DashboardPage"));
 const ResourcePage=lazy(()=>import("../features/resources/ResourcePage"));
 import { configs } from "../features/resources/config";
@@ -29,6 +30,7 @@ import DemandPage from "../features/orders/DemandPage";
 
 import SettingsPage from "../features/administration/SettingsPage";
 const UsersPage=lazy(()=>import("../features/administration/UsersPage"));
+const CustomerTierPricingPage=lazy(()=>import("../features/administration/CustomerTierPricingPage"));
 import HandbookPage from "../features/administration/HandbookPage";
 import { operationConfigs } from "../features/operations/config";
 import ApplicationsPage from "../features/administration/ApplicationsPage";
@@ -50,6 +52,7 @@ const lazyScreen = (Component, { key, ...props } = {}) => (
   </Suspense>
 );
 export const router = createBrowserRouter([
+  { path: "/", element: lazyScreen(LandingPage) },
   { path: "/login", element: <LoginPage /> },
   { path: "/order", element: lazyScreen(CustomerPortalPage) },
   { path: "/customer", element: lazyScreen(CustomerPortalPage) },
@@ -61,6 +64,7 @@ export const router = createBrowserRouter([
       {
         element: <Shell />,
         children: [
+          { path: "dashboard", element: lazyScreen(DashboardPage) },
           { path: "apps", element: <ApplicationsPage /> },
           { path: "catalogue/:id", element: lazyScreen(CataloguePage) },
           { path: "units", element: lazyScreen(UnitsPage) },
@@ -108,16 +112,6 @@ export const router = createBrowserRouter([
             path,
             element: lazyScreen(FinancialReportPage, { key: view, view }),
           })),
-          {
-            index: true,
-            element: (
-              <Suspense
-                fallback={<div className="state">Loading overview...</div>}
-              >
-                <DashboardPage />
-              </Suspense>
-            ),
-          },
           ...Object.keys(configs).map((resource) => ({
             path: resource,
             element: lazyScreen(ResourcePage,{key:resource,resource}),
@@ -137,6 +131,7 @@ export const router = createBrowserRouter([
             ),
           },
           { path: "settings", element: <SettingsPage /> },
+          { path: "customer-pricing", element: lazyScreen(CustomerTierPricingPage) },
           { path: "users", element: lazyScreen(UsersPage) },
           { path: "handbook", element: <HandbookPage /> },
           {
@@ -144,7 +139,7 @@ export const router = createBrowserRouter([
             element: (
               <div className="state">
                 <h1>Page not found</h1>
-                <Link to="/">Return to overview</Link>
+                <Link to="/dashboard">Return to overview</Link>
               </div>
             ),
           },

@@ -22,6 +22,7 @@ export default function OperationForm({
     ...initial,
   };
   for (const [key, , type] of config.fields) {
+    if(key==="customerType"&&!initial[key])defaults[key]="retailer";
     if (type === "money") defaults[key] = (initial[key] || 0) / 100;
     if (type === "date") defaults[key] = initial[key]?.slice(0, 10) || "";
     if (type === "datetime-local" && initial[key]) {

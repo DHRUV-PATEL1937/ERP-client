@@ -62,7 +62,7 @@ export default function Shell() {
     <div className={`workspace ${collapsed ? "sidebar-collapsed" : ""}`}>
       <aside className={`sidebar ${open ? "open" : ""}`}>
         <div className="brand-row">
-          <Link className="brand" to="/">
+          <Link className="brand" to="/dashboard">
             <span className="brand-mark">
               <Sprout size={23} />
             </span>
@@ -146,7 +146,7 @@ export default function Shell() {
               <Menu size={20} />
             </button>
             <Link
-              to="/"
+              to="/dashboard"
               title="Dashboard"
               aria-label="Dashboard"
             >

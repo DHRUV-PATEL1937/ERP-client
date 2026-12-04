@@ -101,7 +101,7 @@ export default function DocumentPage() {
   };
   return (
     <>
-      <Link className="back-link" to="/">
+      <Link className="back-link" to="/dashboard">
         ← Back to overview
       </Link>
       <PageHeader

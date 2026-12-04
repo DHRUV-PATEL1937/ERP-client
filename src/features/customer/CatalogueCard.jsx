@@ -12,10 +12,11 @@ export default function CatalogueCard({
   const unit = options.find(option => option.label === selectedUnit) || options[0];
   const whole = unit.fractional === false || (unit.fractional == null && unit.label !== "kg" && unit.label !== "g" && product.referenceSample);
   const displayedQuantity = Number((Number(quantity || 0) / unit.factor).toFixed(6));
+  const minimum = Math.max(1,Number(unit.minimum||1));
 
   function updateQuantity(value) {
     const amount = Number(value);
-    if (!Number.isFinite(amount) || amount < 0 || (whole && !Number.isInteger(amount))) return;
+    if (!Number.isFinite(amount) || (amount>0&&amount<minimum) || amount < 0 || (whole && !Number.isInteger(amount))) return;
     const baseAmount = Math.round(amount * unit.factor * 1000) / 1000;
     if (baseAmount <= 1000000) onQuantityChange(baseAmount);
   }
@@ -45,10 +46,11 @@ export default function CatalogueCard({
         </fieldset>
       )}
       <div className="customer-card-bottom">
+      {minimum>1&&<small className="wholesale-minimum">Minimum order: {minimum} {unit.label}</small>}
       <small>per {unit.label}{showPrices ? " · " + money(unit.price ?? product.price * unit.factor, organization, product.currency) : ""}</small>
         <div className="customer-quantity">
           {quantity > 0 && (
-            <button className="customer-minus" aria-label={"Remove one " + product.name} onClick={() => updateQuantity(Math.max(0, displayedQuantity - 1))}>
+            <button className="customer-minus" aria-label={"Remove minimum quantity of " + product.name} onClick={() => {const remaining=displayedQuantity-minimum;updateQuantity(remaining<minimum?0:remaining)}}>
               <Minus size={18} />
             </button>
           )}
@@ -62,7 +64,7 @@ export default function CatalogueCard({
             value={displayedQuantity || ""}
             onChange={event => updateQuantity(event.target.value)}
           />
-          <button aria-label={"Add one " + product.name} onClick={() => updateQuantity(displayedQuantity + 1)}>
+          <button aria-label={"Add minimum quantity of " + product.name} onClick={() => updateQuantity(displayedQuantity + minimum)}>
             <Plus size={24} />
           </button>
         </div>

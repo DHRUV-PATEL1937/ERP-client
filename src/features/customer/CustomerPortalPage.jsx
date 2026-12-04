@@ -66,9 +66,9 @@ export default function CustomerPortalPage() {
       <Link className="customer-brand" to="/market">Harvest <span>FARMERS MARKET</span></Link>
       <div className="customer-login-grid">
         <section>
-          <p className="eyebrow">WHOLESALE ORDERING</p>
-          <h1>Fresh produce for your kitchen,<br />ordered in a minute.</h1>
-          <p>Your own prices. Your usual order. Your delivery day.</p>
+          <p className="eyebrow">HARVEST CUSTOMER PORTAL</p>
+          <h1>Fresh produce for your business,<br />ordered in a minute.</h1>
+          <p>Retailer and wholesaler accounts use their own prices and ordering rules.</p>
           <Link to="/market/wholesale/apply">Apply for a wholesale account →</Link>
         </section>
         <form onSubmit={login}>
@@ -86,7 +86,7 @@ export default function CustomerPortalPage() {
   );
   return <main className="customer-app">
     <header className="customer-top">
-      <div className="customer-account"><Link to="/market" className="customer-mark" aria-label="Harvest market home"><Leaf size={28}/><i/></Link><div><small>GOOD {new Date().getHours()<12?"MORNING":new Date().getHours()<17?"AFTERNOON":"EVENING"} — ORDERING AS</small><h1>{session.customer.name}</h1></div></div>
+      <div className="customer-account"><Link to="/market" className="customer-mark" aria-label="Harvest market home"><Leaf size={28}/><i/></Link><div><small>GOOD {new Date().getHours()<12?"MORNING":new Date().getHours()<17?"AFTERNOON":"EVENING"} — {session.customer.customerType==="wholesaler"?"WHOLESALER":"RETAILER"} ORDERING AS</small><h1>{session.customer.name}</h1></div></div>
       <div className="customer-account-actions"><button onClick={()=>setHelp(!help)} aria-expanded={help}><CircleHelp size={20}/> Help</button><button onClick={logout}><LogOut size={20}/> Sign out</button></div>
       {help&&<section className="customer-help"><button aria-label="Close help" onClick={()=>setHelp(false)}><X size={18}/></button><h2>Ordering help</h2><p>Search for produce, type an amount or tap +. Review your basket and choose a delivery day before submitting.</p><p>Saved lists replace your basket. Prices are only shown when your account allows it.</p><button onClick={()=>{setHelp(false);setCodeChange(true);setError("");}}>Change ordering code</button><Link to="/market/contact">Contact our team →</Link></section>}
     </header>

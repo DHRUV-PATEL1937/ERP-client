@@ -18,7 +18,7 @@ import {
 
 export const navigation = [
   ["Today", [
-    ["Dashboard", "/", LayoutDashboard],
+    ["Dashboard", "/dashboard", LayoutDashboard],
     ["Buying window", "/buying-windows", CalendarRange],
   ]],
   ["Buy", [
@@ -59,6 +59,7 @@ export const navigation = [
     ["Weekly report", "/weekly-report", CalendarRange],
   ]],
   ["Admin", [
+    ["Retailer & wholesale pricing", "/customer-pricing", Coins],
     ["Settings", "/settings", Settings],
     ["Units", "/units", Layers],
     ["Users", "/users", Users, true],

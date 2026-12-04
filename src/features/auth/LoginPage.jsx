@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Navigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { Sprout, ArrowRight, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../app/providers";
 import { Button, Field } from "../../components/ui";
@@ -12,13 +12,14 @@ const schema = z.object({
 });
 export default function LoginPage() {
   const { session, login } = useAuth();
+  const navigate=useNavigate();
   const [error, setError] = useState("");
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(schema) });
-  if (session) return <Navigate to="/" replace />;
+  if (session) return <Navigate to="/dashboard" replace />;
   return (
     <div className="login">
       <div className="login-story">
@@ -46,6 +47,7 @@ export default function LoginPage() {
             try {
               setError("");
               await login(v);
+              navigate("/dashboard",{replace:true});
             } catch (e) {
               setError(e.message);
             }
