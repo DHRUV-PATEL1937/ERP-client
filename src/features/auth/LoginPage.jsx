@@ -26,7 +26,7 @@ export default function LoginPage() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(schema) });
-  if (session) return <Navigate to="/dashboard" replace />;
+  if (session && mode === "business") return <Navigate to="/dashboard" replace />;
   async function submit(values) {
     setError("");
     if (mode === "business") {
