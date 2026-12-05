@@ -245,6 +245,7 @@ export default function ResourcePage({ resource, inStock = false }) {
           <OperationalTable
             rows={query.data.data}
             columns={columns}
+            productImages={resource === "products" || resource === "inventory"}
             organization={session.organization}
             sort={sort}
             onSort={(key) => {

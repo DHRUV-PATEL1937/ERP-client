@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Badge } from "../ui";
 import { money, date } from "../../lib/format";
+import ProductThumbnail from "../../features/products/ProductThumbnail";
 export default function OperationalTable({
   rows,
   columns,
@@ -12,6 +13,7 @@ export default function OperationalTable({
   onSort,
   rowLink,
   actions,
+  productImages = false,
 }) {
   const cell = (row, key, type) => {
     if (type === "money")
@@ -31,9 +33,10 @@ export default function OperationalTable({
     if (["product", "supplier", "customer"].includes(type))
       return row[type] ? (
         <Link
-          className="record-link"
+          className={type === "product" ? "record-link record-link-product" : "record-link"}
           to={`/records/${type === "product" ? "products" : type === "supplier" ? "suppliers" : "customers"}/${row[type]}`}
         >
+          {type === "product" && <ProductThumbnail product={{ name: row[key] }} />}
           {row[key] || "View record"}
         </Link>
       ) : (
@@ -118,17 +121,13 @@ export default function OperationalTable({
                   />
                 </td>
               )}
-              {columns.map(([key, , type], i) => (
-                <td key={key}>
-                  {i === 0 && rowLink ? (
-                    <Link className="record-link row-title" to={rowLink(row)}>
-                      {cell(row, key, type)}
-                    </Link>
-                  ) : (
-                    cell(row, key, type)
-                  )}
-                </td>
-              ))}
+              {columns.map(([key, , type], i) => {
+                const value = cell(row, key, type);
+                const content = productImages && i === 0
+                  ? <span className="product-table-identity"><ProductThumbnail product={row} /><span>{value}</span></span>
+                  : value;
+                return <td key={key}>{i === 0 && rowLink ? <Link className="record-link row-title" to={rowLink(row)}>{content}</Link> : content}</td>;
+              })}
               {actions && <td className="action-cell">{actions(row)}</td>}
             </tr>
           ))}

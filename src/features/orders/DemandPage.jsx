@@ -10,6 +10,7 @@ import {
   ErrorState,
   Empty,
 } from "../../components/ui";
+import ProductThumbnail from "../products/ProductThumbnail";
 export default function DemandPage() {
   const [start, setStart] = useState(""),
     [end, setEnd] = useState(""),
@@ -117,6 +118,7 @@ export default function DemandPage() {
                         className="record-link"
                         to={`/records/products/${r.product}`}
                       >
+                        <ProductThumbnail product={{ name: r.name }} />
                         {r.name}
                       </Link>
                     </td>

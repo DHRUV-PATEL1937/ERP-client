@@ -232,6 +232,20 @@ body{background:radial-gradient(ellipse at 78% 3%,#e2ece1 0,transparent 34%),#f2
 .workspace .sidebar nav::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:#a9c3ad66;background-clip:padding-box}
 .workspace .sidebar nav::-webkit-scrollbar-thumb:hover{background:#d4e7d2;background-clip:padding-box}
 .workspace .sidebar nav::-webkit-scrollbar-button{display:none;width:0;height:0}
+.product-thumbnail{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;overflow:hidden;border:1px solid #e1e9e0;border-radius:12px;background:linear-gradient(145deg,#edf7eb,#dff0df);color:#256946;vertical-align:middle}
+.product-thumbnail img{display:block;width:100%;height:100%;object-fit:cover}
+.product-thumbnail>span{position:relative;display:grid;place-items:center;width:100%;height:100%;font-size:21px}
+.product-thumbnail>span svg{position:absolute;right:3px;bottom:3px;color:#286b4b;opacity:.65}
+.product-thumbnail--medium{width:64px;height:64px;border-radius:14px}
+.product-thumbnail--large{width:92px;height:92px;border-radius:18px}
+.product-table-identity,.product-pricing-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.product-table-identity>span:last-child,.product-pricing-identity>div{min-width:0}
+.product-table-identity .record-link{min-width:0}
+.record-link-product{display:inline-flex;align-items:center;gap:10px}
+.customer-pricing-table td{vertical-align:middle}
+.customer-pricing-table .product-pricing-identity{min-width:220px}
+.customer-pricing-table .field>label{font-size:11px;color:#66796a;font-weight:600}
+.customer-pricing-table .field input{min-width:95px}
 .workspace .main{background:transparent}
 .workspace .topbar{height:70px;background:#ffffffa8;border-bottom:1px solid #dfe8e0;box-shadow:0 4px 20px #183d2705;backdrop-filter:blur(28px) saturate(1.3);-webkit-backdrop-filter:blur(28px) saturate(1.3)}
 .workspace .page{padding:clamp(24px,3vw,44px) clamp(20px,3.2vw,52px) 50px}
