@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { Sprout, ArrowRight, ShieldCheck, Store, Truck } from "lucide-react";
 import { useAuth } from "../../app/providers";
 import { Button, Field } from "../../components/ui";
@@ -14,8 +14,13 @@ const schema = z.object({
 export default function LoginPage() {
   const { session, login } = useAuth();
   const navigate=useNavigate();
-  const [mode, setMode] = useState("business");
+  const [searchParams] = useSearchParams();
+  const requestedMode = searchParams.get("mode");
+  const [mode, setMode] = useState(["retailer", "wholesaler"].includes(requestedMode) ? requestedMode : "business");
   const [error, setError] = useState("");
+  useEffect(() => {
+    if (["retailer", "wholesaler"].includes(requestedMode)) setMode(requestedMode);
+  }, [requestedMode]);
   const {
     register,
     handleSubmit,
