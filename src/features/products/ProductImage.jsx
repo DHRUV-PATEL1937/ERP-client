@@ -5,7 +5,7 @@ import { api } from "../../lib/api";
 import PermissionGate from "../../app/PermissionGate";
 import { Button } from "../../components/ui";
 import { useToast } from "../../app/providers";
-import { useProductPhoto } from "./ProductThumbnail";
+import { getProductPhoto } from "./ProductThumbnail";
 export default function ProductImage({ product }) {
   const query = useQuery({
     queryKey: ["product-image", product._id],
@@ -16,7 +16,7 @@ export default function ProductImage({ product }) {
     [busy, setBusy] = useState(false);
   const client = useQueryClient(),
     toast = useToast();
-  const referencePhoto = useProductPhoto(product);
+  const cataloguePhoto = getProductPhoto(product);
   return (
     <section className="panel product-image-panel">
       <div className="product-image-preview">
@@ -25,8 +25,8 @@ export default function ProductImage({ product }) {
             src={`data:${query.data.data.contentType};base64,${query.data.data.base64}`}
             alt={product.name}
           />
-        ) : referencePhoto ? (
-          <img src={referencePhoto} alt={product.name} />
+        ) : cataloguePhoto ? (
+          <img src={cataloguePhoto} alt={product.name} />
         ) : (
           <>
             <ImagePlus size={28} />

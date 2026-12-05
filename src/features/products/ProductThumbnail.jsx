@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { Leaf } from "lucide-react";
+import photos from "../customer/catalogue-images.json";
 
 const aliases = {
   "fresh basil": "Basil",
@@ -8,45 +7,36 @@ const aliases = {
   "alphonso mangoes": "Mango Ripe Kp",
   avocados: "Avocadoes",
   "organic carrots": "Carrot Large",
+  "beans string": "Beans Green",
+  "carrot juicy": "Carrot Large",
+  orange: "Orange Navel",
 };
-export function useProductPhoto(product) {
-  const name = typeof product === "string" ? product : product?.name;
-  const [photo, setPhoto] = useState(null);
-  useEffect(() => {
-    let active = true;
-    if (!name) {
-      setPhoto(null);
-      return () => { active = false; };
-    }
-    import("../customer/catalogue-images.json")
-      .then(({ default: photos }) => {
-        const target = (aliases[name.toLowerCase()] || name).toLowerCase();
-        const match = photos.find((item) => item.name.toLowerCase() === target);
-        if (active) setPhoto(match?.image || null);
-      })
-      .catch(() => {
-        if (active) setPhoto(null);
-      });
-    return () => { active = false; };
-  }, [name]);
-  return photo;
-}
+const localPhotos = {
+  apple: "/products/catalog/apple.webp",
+  "bananas green": "/products/catalog/bananas-green.webp",
+  "butternut pumpkin": "/products/catalog/butternut-pumpkin.webp",
+  "garlic whole": "/products/catalog/garlic-whole.webp",
+  "green pumpkin": "/products/catalog/green-pumpkin.webp",
+  "tomatos truss": "/products/catalog/tomatoes-truss.webp",
+  "chinese broccoli": "/products/catalog/chinese-broccoli.png",
+  "kai lan": "/products/catalog/chinese-broccoli.png",
+};
 
-function productIcon(product) {
-  const category = [product?.category || "", product?.name || ""].join(" ").toLowerCase();
-  if (/fruit|berry|apple|mango|citrus/.test(category)) return "🍎";
-  if (/herb/.test(category)) return "🌿";
-  if (/leaf|green|spinach|lettuce/.test(category)) return "🥬";
-  if (/dairy|cheese/.test(category)) return "🧀";
-  if (/mushroom/.test(category)) return "🍄";
-  return "🥕";
+export function getProductPhoto(product) {
+  const name = (typeof product === "string" ? product : product?.name || "").trim();
+  if (!name) return null;
+  const key = name.toLowerCase();
+  if (localPhotos[key]) return localPhotos[key];
+  const target = (aliases[key] || name).toLowerCase();
+  return photos.find((item) => item.name.toLowerCase() === target)?.image || null;
 }
 
 export default function ProductThumbnail({ product, size = "small" }) {
-  const photo = useProductPhoto(product);
+  const photo = getProductPhoto(product);
+  if (!photo) return null;
   return (
     <span className={"product-thumbnail product-thumbnail--" + size} aria-hidden="true">
-      {photo ? <img src={photo} alt="" loading="lazy" /> : <span>{productIcon(product)}<Leaf size={12} /></span>}
+      <img src={photo} alt="" loading="lazy" />
     </span>
   );
 }

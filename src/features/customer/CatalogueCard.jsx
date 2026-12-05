@@ -2,7 +2,7 @@ import { Minus, Plus } from "lucide-react";
 import { money } from "../../lib/format";
 
 export default function CatalogueCard({
-  product, photo, icon, quantity, selectedUnit, onUnitChange, onQuantityChange, organization, showPrices,
+  product, photo, quantity, selectedUnit, onUnitChange, onQuantityChange, organization, showPrices,
 }) {
   const inputId = "qty-" + product.id;
   const baseLabel = product.unit === "piece" ? "each" : product.unit;
@@ -24,9 +24,7 @@ export default function CatalogueCard({
   return (
     <article className={"customer-product-card" + (quantity > 0 ? " is-selected" : "")}>
       <label htmlFor={inputId}>
-        <div className="customer-product-photo">
-          {photo ? <img src={photo} alt={product.name} loading="lazy" /> : <span aria-hidden="true">{icon}</span>}
-        </div>
+        {photo && <div className="customer-product-photo"><img src={photo} alt={product.name} loading="lazy" /></div>}
         <h3>{product.name}</h3>
       </label>
       {options.length > 1 && (
