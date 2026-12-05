@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { money, date } from "../../lib/format";
 import "./customer.css";
 import photos from "./catalogue-images.json";
@@ -22,6 +22,7 @@ async function request(path, { body, method = "GET", key } = {}) {
   return result.data;
 }
 export default function CustomerPortalPage() {
+  const navigate = useNavigate();
   const [session, setSession] = useState(null), [catalog, setCatalog] = useState([]), [orders, setOrders] = useState([]), [saved, setSaved] = useState([]);
   const [portalLoading, setPortalLoading] = useState(() => Boolean(localStorage.getItem(tokenKey)));
   const [catalogLoading, setCatalogLoading] = useState(() => Boolean(localStorage.getItem(tokenKey)));
@@ -49,7 +50,7 @@ export default function CustomerPortalPage() {
     }
   }
   useEffect(() => {
-    const expired = () => { setSession(null); setCart({}); setOrders([]); setSaved([]); setCatalog([]); setView("catalog"); setNotice(""); setNotes(""); setReview(false); setError("Your session expired. Please sign in again."); };
+    const expired = () => { setSession(null); setCart({}); setOrders([]); setSaved([]); setCatalog([]); setView("catalog"); setNotice(""); setNotes(""); setReview(false); setError("Your session expired. Please sign in again."); navigate("/login", { replace: true }); };
     window.addEventListener("customer-expired", expired);
     if (localStorage.getItem(tokenKey)) request("/me").then(s => { setSession(s); return load(true); }).catch(e => setError(e.message)).finally(() => setPortalLoading(false));
     else setPortalLoading(false);
@@ -61,7 +62,7 @@ export default function CustomerPortalPage() {
     try { const s = await request("/login", { method: "POST", body: { email, password } }); localStorage.setItem(tokenKey, s.token); setSession(s); await load(true); }
     catch (e) { setError(e.message); } finally { setBusy(false); }
   }
-  async function logout() { try { await request("/logout", { method: "POST" }); } finally { localStorage.removeItem(tokenKey); setSession(null); setCart({}); setCatalog([]); setOrders([]); setSaved([]); setView("catalog"); setNotice(""); setError(""); setDelivery(""); setNotes(""); setReview(false); setEmail(""); setPassword(""); setSearch(""); setCategory(""); setSelectedUnits({}); } }
+  async function logout() { try { await request("/logout", { method: "POST" }); } finally { localStorage.removeItem(tokenKey); setSession(null); setCart({}); setCatalog([]); setOrders([]); setSaved([]); setView("catalog"); setNotice(""); setError(""); setDelivery(""); setNotes(""); setReview(false); setEmail(""); setPassword(""); setSearch(""); setCategory(""); setSelectedUnits({}); navigate("/login", { replace: true }); } }
   async function run(action) { setError(""); setNotice(""); setBusy(true); try { await action(); } catch (e) { setError(e.message); } finally { setBusy(false); } }
   function fillCart(items) { setSavedOpen(false);const available=items.filter(l=>catalog.some(p=>p.id===String(l.product)));const units={},quantities={};for(const line of available){const p=catalog.find(item=>item.id===String(line.product)),option=p.unitOptions?.find(u=>u.code===line.salesUnit||u.label===line.salesUnit)||p.unitOptions?.[0];if(option)units[p.id]=option.label;quantities[p.id]=Number(line.quantity)*(option?.factor||1);}setSelectedUnits(units);setCart(quantities);setView("catalog");setNotice(available.length===items.length?"Order loaded. Review quantities and choose a delivery day.":"Available items loaded. Some items are no longer sold."); }
   async function reviewOrder() {
